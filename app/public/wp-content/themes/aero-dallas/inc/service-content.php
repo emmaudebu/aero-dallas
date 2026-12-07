@@ -1,6 +1,6 @@
 <?php
 /**
- * Default detail content for the four service pages. Used when seeding a new
+ * Default detail content for the service pages. Used when seeding a new
  * site and by the 1.1.0 upgrade. Copy extends the content brief without adding
  * claims: figures, certifications and guarantees are deliberately absent.
  *
@@ -65,6 +65,7 @@ function aerodallas_service_details() {
 		__( 'Aviation equipment support', 'aero-dallas' ),
 	);
 	$parts_overview   = __( 'We support businesses with the supply of industrial and aviation-related parts and equipment required for maintenance, repairs, and operational support. Our focus is on identifying suitable equipment and components based on client specifications and operational requirements.', 'aero-dallas' );
+	$safety_overview  = __( 'Safe operations depend on the right protective equipment being available to the people doing the work. AERO DALLAS INDUSTRIAL supplies personal protective equipment and workplace safety equipment for industrial sites, workshops and aviation ground operations, identified from your specifications, the work being carried out and your operational requirements.', 'aero-dallas' );
 	$logistics_overview = __( 'AERO DALLAS INDUSTRIAL provides air and ground logistics support to facilitate the movement and coordination of industrial equipment, parts, and operational supplies. Our logistics services are structured to support efficient handling and dependable coordination based on project requirements.', 'aero-dallas' );
 
 	return array(
@@ -190,6 +191,57 @@ function aerodallas_service_details() {
 				) .
 				$h2( __( 'Availability and warranty', 'aero-dallas' ), 'warranty' ) .
 				$p( array( __( 'Availability depends on the part or equipment and its supplier, and is confirmed in the quotation. Warranty coverage, where applicable, is communicated at the point of sale and may vary by equipment, manufacturer or supplier.', 'aero-dallas' ) ) ),
+		),
+		'safety'       => array(
+			'slug'          => 'safety-equipment-supply',
+			'intro'         => __( 'Supply of personal protective equipment and workplace safety equipment for industrial sites, workshops and aviation ground operations, sourced to your specifications.', 'aero-dallas' ),
+			'scope'         => array(
+				__( 'Personal protective equipment (PPE)', 'aero-dallas' ),
+				__( 'Head, eye and hearing protection', 'aero-dallas' ),
+				__( 'High-visibility clothing', 'aero-dallas' ),
+				__( 'Safety gloves and footwear', 'aero-dallas' ),
+				__( 'Workplace and ramp safety equipment', 'aero-dallas' ),
+				__( 'Sourcing to client specifications', 'aero-dallas' ),
+			),
+			'hero_photo'    => 'safety-hardhats',
+			'gallery_photo' => 'service-safety',
+			'legacy'        => $safety_overview,
+			'content'       =>
+				$h2( __( 'Overview', 'aero-dallas' ), 'overview' ) .
+				$p( array( $safety_overview ) ) .
+				$h2( __( 'What we can supply', 'aero-dallas' ), 'supply' ) .
+				$ul(
+					array(
+						__( 'Head protection, including hard hats and bump caps', 'aero-dallas' ),
+						__( 'Eye and face protection, including safety glasses, goggles and face shields', 'aero-dallas' ),
+						__( 'Hearing protection, including ear defenders and earplugs', 'aero-dallas' ),
+						__( 'High-visibility vests, jackets and clothing', 'aero-dallas' ),
+						__( 'Safety gloves for handling, mechanical and general work', 'aero-dallas' ),
+						__( 'Safety footwear', 'aero-dallas' ),
+						__( 'Workplace and ramp safety equipment, such as safety cones, barriers, wheel chocks and safety signs', 'aero-dallas' ),
+					)
+				) .
+				$h2( __( 'How supply works', 'aero-dallas' ), 'how-it-works' ) .
+				$ol(
+					array(
+						__( 'You share your requirements: the items, quantities and sizes, and the work and environment they are for.', 'aero-dallas' ),
+						__( 'We identify suitable equipment based on your specifications and operational requirements.', 'aero-dallas' ),
+						__( 'You receive a quotation outlining the items, pricing, availability and applicable terms, including any taxes, shipping or transportation charges.', 'aero-dallas' ),
+						__( 'Supply proceeds once you approve the quotation and agreed terms.', 'aero-dallas' ),
+					)
+				) .
+				$h2( __( 'What to include in your request', 'aero-dallas' ), 'request' ) .
+				$ul(
+					array(
+						__( 'The types of equipment you need, with quantities and sizes', 'aero-dallas' ),
+						__( 'Any standards or specifications your workplace requires', 'aero-dallas' ),
+						__( 'The work and environment the equipment is for', 'aero-dallas' ),
+						__( 'Preferred brands or models, where you have them', 'aero-dallas' ),
+						__( 'Delivery location and required date', 'aero-dallas' ),
+					)
+				) .
+				$h2( __( 'Standards and availability', 'aero-dallas' ), 'standards' ) .
+				$p( array( __( 'Where your workplace requires equipment to meet particular standards, include them in your request. The quotation confirms the specification, availability and pricing of each item. Availability depends on the item and its supplier.', 'aero-dallas' ) ) ),
 		),
 		'logistics'    => array(
 			'slug'          => 'air-ground-logistics',

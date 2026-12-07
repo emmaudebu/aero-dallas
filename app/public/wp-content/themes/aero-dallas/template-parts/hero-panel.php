@@ -5,7 +5,7 @@
  * Args:
  * - label (string) accessible name of the panel
  * - items (array of array{title:string,text?:string,url?:string,icon?:string,badge?:string,external?:bool})
- * - cols (int) columns on wide screens (2–4); default 4
+ * - cols (int) columns on wide screens (2–5); default 4
  *
  * @package aero-dallas
  */
@@ -16,7 +16,7 @@ $aerodallas_items = $args['items'] ?? array();
 if ( ! $aerodallas_items ) {
 	return;
 }
-$aerodallas_cols = max( 2, min( 4, (int) ( $args['cols'] ?? 4 ) ) );
+$aerodallas_cols = max( 2, min( 5, (int) ( $args['cols'] ?? 4 ) ) );
 ?>
 <div class="hero-panel">
 	<div class="container">

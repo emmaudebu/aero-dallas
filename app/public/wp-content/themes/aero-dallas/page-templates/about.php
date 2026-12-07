@@ -36,12 +36,14 @@ get_template_part(
 	)
 );
 
+$aerodallas_panel = aerodallas_service_panel_items();
 get_template_part(
 	'template-parts/hero-panel',
 	null,
 	array(
 		'label' => __( 'Our services', 'aero-dallas' ),
-		'items' => aerodallas_service_panel_items(),
+		'items' => $aerodallas_panel,
+		'cols'  => count( $aerodallas_panel ),
 	)
 );
 ?>

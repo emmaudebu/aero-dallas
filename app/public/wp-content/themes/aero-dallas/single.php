@@ -65,6 +65,7 @@ $aerodallas_service = '';
 if ( $aerodallas_topic ) {
 	foreach ( array(
 		'logistic'  => 'logistics',
+		'safety'    => 'safety',
 		'aviation'  => 'aviation',
 		'industr'   => 'industrial',
 		'part'      => 'parts-supply',

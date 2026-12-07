@@ -1807,9 +1807,18 @@ body.menu-open {
 	}
 }
 
+@media (min-width: 700px) and (max-width: 1099px) {
+	.feature-strip__item:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Wide screens: every service area on one row, however many there are. */
 @media (min-width: 1100px) {
 	.feature-strip__list {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		grid-template-columns: none;
 	}
 }
 
@@ -1869,6 +1878,32 @@ body.menu-open {
 @media (min-width: 1100px) {
 	.service-grid {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	/* Five services: three cards above two wider ones. */
+	.service-grid--5 {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.service-grid--5 > * {
+		grid-column: span 2;
+	}
+
+	.service-grid--5 > :nth-child(n + 4) {
+		grid-column: span 3;
+	}
+
+	.service-grid--5 > :nth-child(n + 4) .service-card__media {
+		aspect-ratio: 16 / 9;
+	}
+}
+
+/* Two columns with an odd count: centre the last card. */
+@media (min-width: 640px) and (max-width: 1099px) {
+	.service-grid > :last-child:nth-child(odd) {
+		grid-column: 1 / -1;
+		justify-self: center;
+		width: calc((100% - 1.5rem) / 2);
 	}
 }
 
@@ -3140,6 +3175,25 @@ body.menu-open {
 
 	.hero-panel__list--4 {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	/* Five items: three above two wider ones. */
+	.hero-panel__list--5 {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+
+	.hero-panel__list--5 > * {
+		grid-column: span 2;
+	}
+
+	.hero-panel__list--5 > :nth-child(n + 4) {
+		grid-column: span 3;
+	}
+}
+
+@media (min-width: 640px) and (max-width: 1099px) {
+	.hero-panel__item:last-child:nth-child(odd) {
+		grid-column: 1 / -1;
 	}
 }
 

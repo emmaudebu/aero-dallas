@@ -192,6 +192,8 @@ function aerodallas_photos() {
 		'eq-hydraulic-power-unit' => __( 'Hydraulic power unit with its motor, pumps, gauges and pipework on a skid', 'aero-dallas' ),
 		'eq-box-truck'         => __( 'White box truck parked at the kerb', 'aero-dallas' ),
 		'eq-fabrication-workshop' => __( 'Steel box sections being cut with a gas torch in a fabrication workshop, sparks flying', 'aero-dallas' ),
+		'service-safety'       => __( 'Orange hard hats hanging over high-visibility safety vests', 'aero-dallas' ),
+		'safety-hardhats'      => __( 'Hard hats stored on the shelves of a site equipment cage', 'aero-dallas' ),
 		'eq-welding'           => __( 'Welder in a protective helmet and gloves welding a steel beam in a workshop, sparks flying', 'aero-dallas' ),
 		'eq-fabrication-shop'  => __( 'Welders at work benches in a metal fabrication shop with tools on the wall', 'aero-dallas' ),
 	);
@@ -469,7 +471,7 @@ function aerodallas_service_intro( $service ) {
 }
 
 /**
- * Hero panel items for the four services.
+ * Hero panel items for the services.
  *
  * @param bool $anchors Link to the sections on the Services page instead of each service page.
  * @return array[]

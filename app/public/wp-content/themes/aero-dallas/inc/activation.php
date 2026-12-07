@@ -224,6 +224,17 @@ function aerodallas_default_items() {
 					'photo'      => 'service-logistics',
 				),
 			),
+			array(
+				'title'   => __( 'Safety Equipment Supply', 'aero-dallas' ),
+				'excerpt' => __( 'Supply of personal protective and workplace safety equipment.', 'aero-dallas' ),
+				'content' => '',
+				'meta'    => array(
+					'card_title' => __( 'Safety Equipment Supply', 'aero-dallas' ),
+					'anchor'     => 'safety',
+					'icon'       => 'hardhat',
+					'photo'      => 'service-safety',
+				),
+			),
 		),
 		'aerodallas_step'    => array(
 			array( 'title' => __( 'Client Inquiry & Consultation', 'aero-dallas' ), 'excerpt' => __( 'Clients contact us with equipment requirements, technical challenges, logistics needs, or service requests.', 'aero-dallas' ), 'meta' => array( 'icon' => 'chat' ) ),
@@ -429,6 +440,23 @@ function aerodallas_upgrade() {
 	if ( version_compare( $version, AERODALLAS_VERSION, '>=' ) ) {
 		return;
 	}
+	// Several requests can arrive together after an update: only the one that
+	// takes the lock runs the steps. A lock older than five minutes is stale.
+	global $wpdb;
+	$lock = 'aerodallas_upgrade_lock';
+	if ( ! $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'no')", $lock, time() ) ) ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		if ( time() - (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $lock ) ) < 5 * MINUTE_IN_SECONDS ) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			return;
+		}
+		$wpdb->update( $wpdb->options, array( 'option_value' => time() ), array( 'option_name' => $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	}
+	// Another request may have finished the steps since this one started.
+	$version = (string) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", 'aerodallas_setup_version' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+	$version = '' !== $version ? $version : '0';
+	if ( version_compare( $version, AERODALLAS_VERSION, '>=' ) ) {
+		$wpdb->delete( $wpdb->options, array( 'option_name' => $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		return;
+	}
 	if ( version_compare( $version, '1.1.0', '<' ) ) {
 		aerodallas_upgrade_services();
 	}
@@ -450,7 +478,11 @@ function aerodallas_upgrade() {
 	if ( version_compare( $version, '1.9.1', '<' ) ) {
 		aerodallas_upgrade_instagram();
 	}
+	if ( version_compare( $version, '1.10.0', '<' ) ) {
+		aerodallas_upgrade_safety_service();
+	}
 	update_option( 'aerodallas_setup_version', AERODALLAS_VERSION, false );
+	$wpdb->delete( $wpdb->options, array( 'option_name' => $lock ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 	flush_rewrite_rules();
 }
 add_action( 'init', 'aerodallas_upgrade', 30 );
@@ -643,6 +675,49 @@ function aerodallas_upgrade_instagram() {
 	$path = strtolower( trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' ) );
 	if ( 'aerodallasindustrial' === $path ) {
 		set_theme_mod( 'aerodallas_instagram_url', aerodallas_detail_defaults()['instagram_url'] );
+	}
+}
+
+/**
+ * 1.10.0: add the Safety Equipment Supply service after the existing ones.
+ * Nothing is added if a service with the "safety" anchor already exists.
+ */
+function aerodallas_upgrade_safety_service() {
+	$services = get_posts(
+		array(
+			'post_type'      => 'aerodallas_service',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+		)
+	);
+	$order    = 0;
+	foreach ( $services as $service ) {
+		if ( 'safety' === get_post_meta( $service->ID, '_aerodallas_anchor', true ) ) {
+			return;
+		}
+		$order = max( $order, (int) $service->menu_order );
+	}
+	foreach ( aerodallas_default_items()['aerodallas_service'] as $item ) {
+		if ( 'safety' !== ( $item['meta']['anchor'] ?? '' ) ) {
+			continue;
+		}
+		$item = aerodallas_with_service_details( $item );
+		$id   = wp_insert_post(
+			array(
+				'post_type'    => 'aerodallas_service',
+				'post_status'  => 'publish',
+				'post_name'    => $item['slug'],
+				'post_title'   => $item['title'],
+				'post_excerpt' => $item['excerpt'],
+				'post_content' => $item['content'],
+				'menu_order'   => $order + 1,
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			foreach ( $item['meta'] as $key => $value ) {
+				update_post_meta( $id, '_aerodallas_' . $key, $value );
+			}
+		}
 	}
 }
 

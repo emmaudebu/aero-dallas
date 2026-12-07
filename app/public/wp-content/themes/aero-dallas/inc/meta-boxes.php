@@ -304,7 +304,7 @@ function aerodallas_page_sections_box( $post ) {
 
 	$notes = array(
 		'front'    => __( 'The home page is built from these fields plus Site Content (services, steps, why-choose points, FAQs). The top section (heading, text, buttons and equipment slideshow) is edited in Appearance → Customize → Home Hero. The main editor content of this page is not shown.', 'aero-dallas' ),
-		'services' => __( 'The main editor content is the intro shown in the hero. The four service sections come from Site Content → Services.', 'aero-dallas' ),
+		'services' => __( 'The main editor content is the intro shown in the hero. The service sections come from Site Content → Services.', 'aero-dallas' ),
 		'process'  => __( 'The main editor content is the intro shown in the hero. The steps come from Site Content → Process Steps.', 'aero-dallas' ),
 		'policies' => __( 'The main editor content holds the policies. Each Heading block becomes an entry in the table of contents; set its HTML anchor (Advanced panel) to control the link, e.g. "privacy".', 'aero-dallas' ),
 		'contact'  => __( 'The main editor content is the intro shown in the hero. Contact details come from Appearance → Customize → AERO DALLAS INDUSTRIAL — Company Details.', 'aero-dallas' ),

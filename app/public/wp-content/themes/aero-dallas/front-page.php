@@ -159,7 +159,7 @@ $aerodallas_captions = (bool) aerodallas_hero( 'hero_captions' );
 			</div>
 			<a class="link-arrow" href="<?php echo esc_url( aerodallas_page_url( 'services' ) ); ?>"><?php esc_html_e( 'View All Services', 'aero-dallas' ); ?> <?php echo aerodallas_icon( 'arrow-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		</header>
-		<ul class="service-grid">
+		<ul class="service-grid service-grid--<?php echo esc_attr( (string) count( $aerodallas_services ) ); ?>">
 			<?php
 			foreach ( $aerodallas_services as $aerodallas_index => $aerodallas_service ) {
 				get_template_part(

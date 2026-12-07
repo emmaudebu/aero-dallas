@@ -77,6 +77,7 @@ function aerodallas_post_photo( $post ) {
 		'logistic'  => array( 'logistics-freighter', 'service-logistics', 'band-truck-dusk' ),
 		'freight'   => array( 'logistics-freighter', 'service-logistics', 'band-truck-dusk' ),
 		'cargo'     => array( 'service-logistics', 'logistics-freighter', 'band-truck-dusk' ),
+		'safety'    => array( 'service-safety', 'safety-hardhats' ),
 		'aviation'  => array( 'service-aviation', 'hero-ground-power', 'hero-jet' ),
 		'aircraft'  => array( 'service-aviation', 'hero-ground-power', 'hero-jet' ),
 		'industr'   => array( 'service-industrial', 'about-welding', 'detail-engine' ),

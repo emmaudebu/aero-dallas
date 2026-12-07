@@ -11,6 +11,13 @@ get_header();
 the_post();
 
 $aerodallas_services = aerodallas_items( 'aerodallas_service' );
+$aerodallas_areas    = array(
+	3 => __( 'Three Areas of Specialised Support', 'aero-dallas' ),
+	4 => __( 'Four Areas of Specialised Support', 'aero-dallas' ),
+	5 => __( 'Five Areas of Specialised Support', 'aero-dallas' ),
+	6 => __( 'Six Areas of Specialised Support', 'aero-dallas' ),
+);
+$aerodallas_areas    = $aerodallas_areas[ count( $aerodallas_services ) ] ?? __( 'Our Areas of Specialised Support', 'aero-dallas' );
 
 ob_start();
 the_content();
@@ -45,6 +52,7 @@ get_template_part(
 	array(
 		'label' => __( 'Jump to a service', 'aero-dallas' ),
 		'items' => aerodallas_service_panel_items( true ),
+		'cols'  => count( $aerodallas_services ),
 	)
 );
 ?>
@@ -53,7 +61,7 @@ get_template_part(
 	<div class="container">
 		<header class="section-head section-head--center" data-reveal>
 			<p class="eyebrow"><?php esc_html_e( 'What We Do', 'aero-dallas' ); ?></p>
-			<h2 class="section-title"><?php echo aerodallas_highlight( __( 'Four Areas of Specialised Support', 'aero-dallas' ), __( 'Specialised Support', 'aero-dallas' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
+			<h2 class="section-title"><?php echo aerodallas_highlight( $aerodallas_areas, __( 'Specialised Support', 'aero-dallas' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2>
 		</header>
 
 		<?php foreach ( $aerodallas_services as $aerodallas_i => $aerodallas_service ) : ?>

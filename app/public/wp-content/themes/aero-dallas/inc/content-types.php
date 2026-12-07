@@ -20,7 +20,7 @@ function aerodallas_content_types() {
 			'plural'   => __( 'Services', 'aero-dallas' ),
 			'singular' => __( 'Service', 'aero-dallas' ),
 			'supports' => array( 'title', 'editor', 'excerpt', 'thumbnail', 'page-attributes' ),
-			'help'     => __( 'The four services. Each has its own page at /services/<slug>/. Title = service name. Excerpt = short text on the home page card. Content = the detailed write-up on the service page. "Service details" box = hero intro, the "What\'s included" list and photos. Featured image replaces the hero photo.', 'aero-dallas' ),
+			'help'     => __( 'The services. Each has its own page at /services/<slug>/. Title = service name. Excerpt = short text on the home page card. Content = the detailed write-up on the service page. "Service details" box = hero intro, the "What\'s included" list and photos. Featured image replaces the hero photo.', 'aero-dallas' ),
 		),
 		'aerodallas_step'    => array(
 			'plural'   => __( 'Process Steps', 'aero-dallas' ),
