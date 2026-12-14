@@ -1880,7 +1880,7 @@ body.menu-open {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
 	}
 
-	/* Five services: three cards above two wider ones. */
+	/* Five services: three cards above two of the same size, centred. */
 	.service-grid--5 {
 		grid-template-columns: repeat(6, minmax(0, 1fr));
 	}
@@ -1889,12 +1889,8 @@ body.menu-open {
 		grid-column: span 2;
 	}
 
-	.service-grid--5 > :nth-child(n + 4) {
-		grid-column: span 3;
-	}
-
-	.service-grid--5 > :nth-child(n + 4) .service-card__media {
-		aspect-ratio: 16 / 9;
+	.service-grid--5 > :nth-child(4) {
+		grid-column: 2 / span 2;
 	}
 }
 
